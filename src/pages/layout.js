@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import axios from "axios"
 import './layout.css'
 
-export default function Layout({ protocol, domain, port, onErrorEvent, session, token }) {
+export default function Layout({ protocol, domain, port, onErrorEvent, session, token, type }) {
     const [h5s, setH5s] = useState({})
     const [playOneStatus, setPlayOneStatus] = useState(false);
     const videoOneRef = useRef(null)
@@ -45,7 +45,12 @@ export default function Layout({ protocol, domain, port, onErrorEvent, session, 
                 showposter: 'false',
                 onEvent: (e) => { onErrorEvent('h5s event ==》》》', e) },
             }
-            const video = new window.H5sPlayerWS(conf1)
+            let video = null;
+            if (type === 'rtc') {
+                video = new window.H5sPlayerRTC(conf1)
+            } else {
+                video = new window.H5sPlayerWS(conf1)
+            }
             video.connect()
             videoOneRef.current = video
         }
@@ -54,7 +59,7 @@ export default function Layout({ protocol, domain, port, onErrorEvent, session, 
                 videoOneRef.current.disconnect()
             }
         }
-    }, [h5s, session, token])
+    }, [h5s, session, token, type])
 
     async function keepAlveInterval() {
         try {

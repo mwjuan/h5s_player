@@ -6,19 +6,28 @@ import axios from "axios"
 function App() {
   const paramStyle = { display: 'flex', alignItems: 'center', marginRight: 20 }
 
-  const [session, setSession] = useState();
+  const [session, setSession] = useState('98c15a28-c384-4d53-a2ba-96517ff2bdc8');
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const [type, setType] = useState('h5s')
 
-  const [token, setToken] = useState('site2-ab4d');
-  const [protocol, setProtocol] = useState('https')
-  const [domain, setDomain] = useState('h5s.space365.cc')
-  const [port, setPort] = useState('18445')
+  // 测试数据
+  // const [token, setToken] = useState('site2-ab4d');
+  // const [protocol, setProtocol] = useState('https')
+  // const [domain, setDomain] = useState('h5s.space365.cc')
+  // const [port, setPort] = useState('18445')
+  // const [url, setUrl] = useState('/api/v1/Login?user=admin&password=a11bc86505b74f870553e21dbec17952')
+
+  //测试数据
+  const [token, setToken] = useState('72d7');
+  const [protocol, setProtocol] = useState('http')
+  const [domain, setDomain] = useState('172.16.30.42')
+  const [port, setPort] = useState('18085')
   const [url, setUrl] = useState('/api/v1/Login?user=admin&password=a11bc86505b74f870553e21dbec17952')
 
-  async function login () {
+  async function login() {
     try {
       let res = await axios.get(url)
-      if (res.data &&　res.data.strSession) {
+      if (res.data && res.data.strSession) {
         setSession(res.data.strSession)
       }
     } catch (error) {
@@ -27,7 +36,7 @@ function App() {
   }
 
   useEffect(() => {
-     login()
+    login()
   }, [url])
 
   const handleCancel = () => {
@@ -44,6 +53,12 @@ function App() {
         display: 'flex',
         alignItems: 'center',
       }}>
+        <div style={paramStyle}>
+          <button style={{ height: 30, cursor: 'pointer', background: type === 'rtc' ? 'red' : '' }} onClick={() => { setType('rtc') }}>RTC</button>
+        </div>
+        <div style={paramStyle}>
+          <button style={{ height: 30, cursor: 'pointer', background: type === 'h5s' ? 'red' : '' }} onClick={() => { setType('h5s') }}>H5S</button>
+        </div>
         <div style={paramStyle}>
           <div>protocol:</div>
           <Input style={{ width: 80, marginLeft: 20 }} value={protocol} onChange={(e) => { setProtocol(e.target.value) }} />
@@ -64,7 +79,7 @@ function App() {
           <div>token:</div>
           <Input style={{ width: 200, marginLeft: 20 }} value={token} onChange={(e) => { setToken(e.target.value) }} />
         </div>
-         <div style={paramStyle}>
+        <div style={paramStyle}>
           <div>url:</div>
           <Input style={{ width: 200, marginLeft: 20 }} value={url} onChange={(e) => { setUrl(e.target.value) }} />
         </div>
@@ -75,6 +90,7 @@ function App() {
 
       <div style={{ height: 'calc(100% - 60px)', width: '100%' }}>
         <Layout
+          type={type}
           protocol={protocol}
           domain={domain}
           port={port}
